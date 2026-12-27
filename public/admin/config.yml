@@ -1,0 +1,226 @@
+backend:
+  name: github
+  repo: Jackeyhate9/awesome-duflex
+  branch: main
+
+# 开启本地浏览器直连硬盘模式（File System Access API，免登录、零后端、零 Token）
+local_backend: true
+
+locale: zh-CN
+site_url: https://jackeyhate9.github.io/awesome-duflex/
+display_url: https://jackeyhate9.github.io/awesome-duflex/
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  # 1. 全站文案与赛道配置（src/data/site.json）
+  - name: site_copy
+    label: "1. 全站文案与赛道配置"
+    icon: tune
+    files:
+      - name: global_site
+        label: "首页、导航、四大赛道与弹窗页脚文字"
+        file: src/data/site.json
+        format: json
+        fields:
+          - label: "顶部导航栏 (Navbar)"
+            name: navbar
+            widget: object
+            fields:
+              - { label: "左上角品牌名", name: brandName, widget: string }
+              - { label: "社区小徽章", name: communityBadge, widget: string }
+              - { label: "右上角主按钮文字", name: submitCta, widget: string }
+              - { label: "导航 1：首页", name: navHome, widget: string }
+              - { label: "导航 2：配方库", name: navRecipes, widget: string }
+              - { label: "导航 3：线下馆", name: navEvents, widget: string }
+              - { label: "导航 4：关于页", name: navAbout, widget: string }
+
+          - label: "首屏区域 (Hero & 4 项数据看板)"
+            name: hero
+            widget: object
+            fields:
+              - { label: "顶部胶囊：模型名称", name: modelName, widget: string }
+              - { label: "顶部胶囊：副标签", name: pillTag, widget: string }
+              - { label: "首屏大标题 (H1)", name: title, widget: string }
+              - { label: "英文副标题前缀", name: enSubtitlePrefix, widget: string }
+              - { label: "英文副标题高亮词", name: enSubtitleHighlight, widget: string }
+              - { label: "中文副标题说明", name: subtitle, widget: text }
+              - { label: "主胶囊按钮文字", name: primaryBtnText, widget: string }
+              - { label: "次胶囊按钮文字", name: secondaryBtnText, widget: string }
+              - label: "下方 4 张影响力数据卡片"
+                name: metrics
+                widget: list
+                fields:
+                  - { label: "大数字（如 12+ / 100%）", name: number, widget: string }
+                  - { label: "指标名称", name: label, widget: string }
+                  - { label: "底部引导小字", name: sub, widget: string }
+                  - { label: "是否冰蓝高亮首卡", name: featured, widget: boolean, default: false }
+                  - { label: "点击跳转路径", name: to, widget: string, default: "/recipes" }
+
+          - label: "首页模块标题 (Home Sections)"
+            name: homeSections
+            widget: object
+            fields:
+              - { label: "赛道模块标题", name: tracksTitle, widget: string }
+              - { label: "赛道模块副标题", name: tracksSubtitle, widget: text }
+              - { label: "精选配方标题", name: featuredTitle, widget: string }
+              - { label: "精选配方副标题", name: featuredSubtitle, widget: text }
+              - { label: "查看全部按钮文字", name: featuredAllBtn, widget: string }
+
+          - label: "四大场景赛道文案 (Scenario Tracks)"
+            name: tracks
+            widget: list
+            fields:
+              - label: "赛道路由标识 (请勿随意改动)"
+                name: slug
+                widget: select
+                options: ["creative", "workflow", "gaming", "companion"]
+              - { label: "赛道中文名", name: name, widget: string }
+              - { label: "英文小标", name: enLabel, widget: string }
+              - { label: "一级首页一句话简介", name: shortDesc, widget: text }
+              - { label: "二级专题页场景设计准则", name: principle, widget: text }
+
+          - label: "二级频道页大标题 (Level-2 Hubs)"
+            name: hubPages
+            widget: object
+            fields:
+              - { label: "场景配方总库标题", name: recipesTitle, widget: string }
+              - { label: "场景配方总库导语", name: recipesSubtitle, widget: text }
+              - { label: "线下档案馆标题", name: eventsTitle, widget: string }
+              - { label: "线下档案馆导语", name: eventsSubtitle, widget: text }
+              - { label: "关于架构页标题", name: aboutTitle, widget: string }
+              - { label: "关于架构页导语", name: aboutSubtitle, widget: text }
+
+          - label: "「提交我的配方」弹窗文案与链接"
+            name: submitModal
+            widget: object
+            fields:
+              - { label: "顶部徽章", name: badge, widget: string }
+              - { label: "弹窗标题", name: title, widget: string }
+              - { label: "弹窗说明", name: subtitle, widget: text }
+              - { label: "通道 1（GitHub PR）标题", name: prTitle, widget: string }
+              - { label: "通道 1 说明", name: prDesc, widget: text }
+              - { label: "通道 1 跳转链接", name: prUrl, widget: string }
+              - { label: "通道 2（飞书表单）标题", name: formTitle, widget: string }
+              - { label: "通道 2 说明", name: formDesc, widget: text }
+              - { label: "通道 2 飞书表单链接（填 # 为占位）", name: formUrl, widget: string }
+
+          - label: "底部页脚与外链 (Footer)"
+            name: footer
+            widget: object
+            fields:
+              - { label: "品牌后缀副标", name: brandSubtitle, widget: string }
+              - { label: "页脚一句话标语", name: tagline, widget: string }
+              - { label: "OpenBMB 官网链接", name: officialUrl, widget: string }
+              - { label: "GitHub 仓库链接", name: githubUrl, widget: string }
+              - { label: "大使社群链接", name: communityUrl, widget: string }
+              - { label: "联系邮箱 (mailto:...)", name: contactEmail, widget: string }
+
+  # 2. 场景配方库（src/data/recipes.json 顶层数组 root: true）
+  - name: recipes_hub
+    label: "2. 场景配方管理 (recipes.json)"
+    icon: Science
+    files:
+      - name: recipes_list
+        label: "全部 DuFlex 场景配方"
+        file: src/data/recipes.json
+        format: json
+        fields:
+          - label: "场景配方列表"
+            name: recipes
+            widget: list
+            root: true
+            summary: "{{fields.title}} ({{fields.category}} · {{fields.author}})"
+            fields:
+              - { label: "唯一英文 ID (用于三级网址，如 kitchen-chef-01)", name: id, widget: string }
+              - { label: "配方标题", name: title, widget: string }
+              - label: "所属赛道分类"
+                name: category
+                widget: select
+                options: ["内容创作", "效率办公", "游戏娱乐", "生活陪伴"]
+              - { label: "是否在首页精选展示 (最多展示前 3 条)", name: featured, widget: boolean, default: false }
+              - { label: "关联线下活动 ID (可选，如 beijing-vol-01)", name: eventId, widget: string, required: false }
+              - { label: "首页卡片两行精简摘要 (tagline)", name: tagline, widget: text, required: false }
+              - { label: "作者/贡献者署名", name: author, widget: string }
+              - { label: "适配模型标签", name: model, widget: string, default: "MiniCPM-o 5.5" }
+              - { label: "封面图片路径 (留空自动显示面壁粉彩插画)", name: coverImage, widget: image, required: false, default: "" }
+              - { label: "15s 演示视频路径 (如 ./videos/demo.mp4，留空自动显示交互占位)", name: videoUrl, widget: string, required: false, default: "" }
+              - { label: "推荐硬件载体 (runtime)", name: runtime, widget: string, required: false }
+              - { label: "端侧采样延迟标签 (latency)", name: latency, widget: string, required: false }
+              - label: "依赖传感器标签列表"
+                name: sensors
+                widget: list
+                required: false
+                field: { label: "传感器名称", name: sensor, widget: string }
+              - { label: "端云省钱与隐私估算文案", name: tokenSaving, widget: string }
+              - label: "15s 演示占位区元数据 (demoMeta)"
+                name: demoMeta
+                widget: object
+                required: false
+                fields:
+                  - { label: "时长", name: duration, widget: string, default: "00:15" }
+                  - { label: "演示画面一句话标题", name: sceneTitle, widget: string, required: false }
+                  - { label: "传感器触发信号流描述", name: signalTrace, widget: string, required: false }
+              - label: "DuFlex 核心三态描述 (states)"
+                name: states
+                widget: object
+                fields:
+                  - { label: "【静默态】何时闭嘴不打扰", name: silent, widget: text }
+                  - { label: "【触发态】何时开口/轻提示", name: trigger, widget: text }
+                  - { label: "【后台动作】CPMo-Desktop 干什么", name: background, widget: text }
+              - { label: "三级页边界设计详细说明 (ruleSummary)", name: ruleSummary, widget: text }
+              - label: "配置代码格式"
+                name: configFormat
+                widget: select
+                options: ["yaml", "json"]
+                default: "yaml"
+              - { label: "完整可复制配置代码 (configCode)", name: configCode, widget: code, output_code_only: true }
+
+  # 3. 线下共创活动档案馆（src/data/events.json 顶层数组 root: true）
+  - name: events_archive
+    label: "3. 线下活动管理 (events.json)"
+    icon: event
+    files:
+      - name: events_list
+        label: "全部线下共创与黑客松活动"
+        file: src/data/events.json
+        format: json
+        fields:
+          - label: "活动记录列表"
+            name: events
+            widget: list
+            root: true
+            summary: "{{fields.issue}} · {{fields.title}} ({{fields.status}})"
+            fields:
+              - { label: "活动唯一英文 ID (如 beijing-vol-01)", name: id, widget: string }
+              - { label: "活动期数 (如 Vol.01)", name: issue, widget: string }
+              - { label: "城市简称 (如 北京 · 中关村)", name: city, widget: string }
+              - { label: "详细场地地址 (三级页展示)", name: venue, widget: string, required: false }
+              - { label: "日期与时间", name: date, widget: string }
+              - { label: "活动主标题", name: title, widget: string }
+              - { label: "状态徽章文字 (如 招募中 / 已沉淀 6 个配方)", name: status, widget: string }
+              - label: "状态徽章样式"
+                name: statusType
+                widget: select
+                options:
+                  - { label: "招募中 (蓝色呼吸灯高亮)", value: "recruiting" }
+                  - { label: "往期已归档 (绿色完成徽章)", value: "archived" }
+              - { label: "活动封面图 (留空自动显示渐变头图)", name: coverImage, widget: image, required: false, default: "" }
+              - { label: "活动回顾视频 (可选)", name: videoUrl, widget: string, required: false, default: "" }
+              - { label: "一句话核心亮点 (列表页展示)", name: highlight, widget: text }
+              - { label: "三级详情页完整介绍 (description)", name: description, widget: text, required: false }
+              - label: "现场共创流程议程 (agenda)"
+                name: agenda
+                widget: list
+                required: false
+                fields:
+                  - { label: "时间段", name: time, widget: string }
+                  - { label: "环节内容", name: item, widget: string }
+              - label: "活动亮点标签 (tags)"
+                name: tags
+                widget: list
+                required: false
+                field: { label: "标签", name: tag, widget: string }
+              - { label: "按钮文案", name: ctaText, widget: string, default: "锁定线下席位" }
+              - { label: "按钮跳转链接", name: ctaLink, widget: string, default: "#" }

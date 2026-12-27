@@ -10,6 +10,7 @@ import {
 import Breadcrumb from '../components/Breadcrumb.jsx';
 import OpenBMBMark from '../components/OpenBMBMark.jsx';
 import { sanitizeUrl } from '../utils/urlSafety.js';
+import siteData from '../data/site.json';
 
 function EventTimelineItem({ event, recipeCount }) {
   const [imgError, setImgError] = useState(false);
@@ -209,10 +210,11 @@ export default function EventsArchivePage({ events, recipes }) {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <h1 className="bmb-section-title text-2xl font-semibold tracking-tight sm:text-4xl">
-                线下共创活动档案馆
+                {siteData.hubPages?.eventsTitle || '线下共创活动档案馆'}
               </h1>
               <p className="mt-2.5 max-w-2xl text-sm leading-7 text-[#464C5E]">
-                每一场线下局都是真实的端侧刷机与场景共创实验室。点击任意一场活动进入三级专页查看现场议程、场地详情与当晚沉淀的开源配方。
+                {siteData.hubPages?.eventsSubtitle ||
+                  '每一场线下局都是真实的端侧刷机与场景共创实验室。点击任意一场活动进入三级专页查看现场议程、场地详情与当晚沉淀的开源配方。'}
               </p>
             </div>
 

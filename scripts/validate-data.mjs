@@ -250,6 +250,23 @@ function scanPublicMediaSizes() {
   }
 }
 
+function validateSiteCopy() {
+  const site = readJsonFile('src/data/site.json');
+  if (!site || typeof site !== 'object' || Array.isArray(site)) {
+    if (site !== null) fail('[结构错误] src/data/site.json 必须是 JSON 对象 {...}');
+    return;
+  }
+  for (const section of ['navbar', 'hero', 'homeSections', 'tracks', 'hubPages', 'submitModal', 'footer']) {
+    if (!(section in site)) {
+      fail(`[字段缺失] src/data/site.json 缺少顶层模块 "${section}"`);
+    }
+  }
+  if (!Array.isArray(site.tracks) || site.tracks.length === 0) {
+    fail('[字段缺失] src/data/site.json 的 "tracks" 必须是非空数组');
+  }
+}
+
+validateSiteCopy();
 validateRecipes();
 validateEvents();
 scanPublicMediaSizes();

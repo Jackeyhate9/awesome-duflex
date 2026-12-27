@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import Breadcrumb from '../components/Breadcrumb.jsx';
+import siteData from '../data/site.json';
 
 /**
  * Level-2 Page: About DuFlex Paradigm, Static JSON Architecture & Security Guardrails (`/about`)
@@ -22,10 +23,11 @@ export default function AboutPage({ onOpenSubmit }) {
 
         <div className="mb-8">
           <h1 className="bmb-section-title text-2xl font-semibold tracking-tight sm:text-4xl">
-            DuFlex 范式与零后端社区架构
+            {siteData.hubPages?.aboutTitle || 'DuFlex 范式与零后端社区架构'}
           </h1>
           <p className="mt-2.5 max-w-2xl text-sm leading-7 text-[#757F9C] sm:text-[15px]">
-            为什么全双工端侧大模型需要一套“何时闭嘴、何时搭手”的场景档案馆？以及各地 OpenBMB 社区大使如何在 30 秒内零成本复用此模板。
+            {siteData.hubPages?.aboutSubtitle ||
+              '为什么全双工端侧大模型需要一套“何时闭嘴、何时搭手”的场景档案馆？以及各地 OpenBMB 社区大使如何在 30 秒内零成本复用此模板。'}
           </p>
         </div>
 

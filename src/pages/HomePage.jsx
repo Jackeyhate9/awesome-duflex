@@ -14,6 +14,7 @@ import {
 import Hero from '../components/Hero.jsx';
 import RecipeCard from '../components/RecipeCard.jsx';
 import { SCENARIO_TRACKS } from '../data/tracks.js';
+import siteData from '../data/site.json';
 
 const TRACK_ICONS = {
   creative: Video,
@@ -49,6 +50,8 @@ export default function HomePage({ recipes, events, onOpenSubmit }) {
     );
   }, [events]);
 
+  const homeSec = siteData.homeSections || {};
+
   return (
     <div>
       <Hero firstRecruitingEventId={spotlightEvent?.id || 'beijing-vol-01'} />
@@ -59,10 +62,11 @@ export default function HomePage({ recipes, events, onOpenSubmit }) {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="bmb-section-title text-2xl font-semibold tracking-tight sm:text-[36px] sm:leading-[48px]">
-                按场景赛道探索
+                {homeSec.tracksTitle || '按场景赛道探索'}
               </h2>
               <p className="mt-1.5 text-sm text-[#757F9C]">
-                不同生活与工作流对“AI 何时闭嘴、何时插嘴”有截然不同的容忍边界，点击进入对应二级专题。
+                {homeSec.tracksSubtitle ||
+                  '不同生活与工作流对“AI 何时闭嘴、何时插嘴”有截然不同的容忍边界，点击进入对应二级专题。'}
               </p>
             </div>
 
@@ -125,10 +129,11 @@ export default function HomePage({ recipes, events, onOpenSubmit }) {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="bmb-section-title text-2xl font-semibold tracking-tight sm:text-[36px] sm:leading-[48px]">
-                精选配方速览
+                {homeSec.featuredTitle || '精选配方速览'}
               </h2>
               <p className="mt-1.5 text-sm text-[#757F9C]">
-                社区高赞的端侧全双工代表场景，点击进入三级详情页查看 15s 演示与完整 YAML/JSON 配置。
+                {homeSec.featuredSubtitle ||
+                  '社区高赞的端侧全双工代表场景，点击进入三级详情页查看 15s 演示与完整 YAML/JSON 配置。'}
               </p>
             </div>
 
@@ -136,7 +141,7 @@ export default function HomePage({ recipes, events, onOpenSubmit }) {
               to="/recipes"
               className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#D8E2F3] bg-white px-5 py-2 text-xs font-medium text-[#20293D] shadow-sm transition-all hover:border-[#3A5CE4] hover:text-[#2F57C9] sm:text-sm"
             >
-              <span>浏览全部场景配方</span>
+              <span>{homeSec.featuredAllBtn || '浏览全部场景配方'}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

@@ -1,0 +1,115 @@
+{
+  "navbar": {
+    "brandName": "Awesome-DuFlex",
+    "communityBadge": "OpenBMB Community",
+    "submitCta": "提交我的配方",
+    "navHome": "首页",
+    "navRecipes": "场景配方库",
+    "navEvents": "线下档案馆",
+    "navAbout": "关于架构"
+  },
+  "hero": {
+    "modelName": "MiniCPM-o 5.5",
+    "pillTag": "全双工端侧场景配方展厅",
+    "title": "给端侧 AI 装上“眼力见”",
+    "enSubtitlePrefix": "DuFlex Recipes for",
+    "enSubtitleHighlight": "Full-Duplex Edge Intelligence",
+    "subtitle": "面向 MiniCPM-o 5.5 与 DuFlex 范式的开源场景配方库。探索全双工交互的“静默”与“干预”边界，连接线下共创与线上沉淀。",
+    "primaryBtnText": "探索场景配方",
+    "secondaryBtnText": "报名北京线下共创",
+    "metrics": [
+      {
+        "number": "12+",
+        "label": "精选场景配方",
+        "sub": "点击浏览 4 大赛道目录 →",
+        "featured": true,
+        "to": "/recipes"
+      },
+      {
+        "number": "3 场",
+        "label": "线下共创局",
+        "sub": "查看活动排期与沉淀档案 →",
+        "featured": false,
+        "to": "/events"
+      },
+      {
+        "number": "100%",
+        "label": "端侧隐私与开源",
+        "sub": "了解 DuFlex 三态技术范式 →",
+        "featured": false,
+        "to": "/about"
+      },
+      {
+        "number": "0 成本",
+        "label": "后端部署开销",
+        "sub": "30 秒改 JSON · 大使零门槛复用 →",
+        "featured": false,
+        "to": "/about"
+      }
+    ]
+  },
+  "homeSections": {
+    "tracksTitle": "按场景赛道探索",
+    "tracksSubtitle": "不同生活与工作流对“AI 何时闭嘴、何时插嘴”有截然不同的容忍边界，点击进入对应二级专题。",
+    "featuredTitle": "精选配方速览",
+    "featuredSubtitle": "社区高赞的端侧全双工代表场景，点击进入三级详情页查看 15s 演示与完整 YAML/JSON 配置。",
+    "featuredAllBtn": "浏览全部场景配方"
+  },
+  "tracks": [
+    {
+      "slug": "creative",
+      "name": "内容创作",
+      "enLabel": "CREATIVE STUDIO",
+      "shortDesc": "保护视听心流，绝不抢耳道；仅在反复卡点叹气时递上备选切片。",
+      "principle": "创作场景的第一铁律是“听觉与视觉零抢占”。时间轴顺畅滚动与母带监听期间物理闭嘴；只在创作者反复回放卡壳时做 ≤3.5 秒的极轻声提示，把重活交给后台本地素材索引。"
+    },
+    {
+      "slug": "workflow",
+      "name": "效率办公",
+      "enLabel": "DEEP WORKFLOW",
+      "shortDesc": "心流编码与会议旁听全程隐形；钻牛角尖报错或被突然点名时秒级救场。",
+      "principle": "拒绝传统番茄钟与弹窗助手的粗暴打断。通过终端状态码、键盘节奏与声纹点名检测，在顺畅工作时彻底隐身，在连续报错抓狂或会议盲区时递上精准提纲。"
+    },
+    {
+      "slug": "gaming",
+      "name": "游戏娱乐",
+      "enLabel": "TACTICAL GAMING",
+      "shortDesc": "高 APM 对线团战期物理锁死输出；精准利用黑屏复活与回城空窗 3 秒复盘。",
+      "principle": "丝血操作时多说一个字都是负面体验。依托端侧低延迟帧级画面感知，高强度战斗期 100% 锁死语音与弹窗，仅在灰度黑屏或泉水读条空窗一针见血复盘失误。"
+    },
+    {
+      "slug": "companion",
+      "name": "生活陪伴",
+      "enLabel": "AMBIENT COMPANION",
+      "shortDesc": "免唤醒词自然守候，区分“怡然自得的安静”与“需要搭话的轻叹”。",
+      "principle": "真正的陪伴既不需要生硬的“嘿，小X”唤醒词，更不能没话找话。全天候纯离线声学状态机在看电视、午休时安静守候，仅在落寞叹息或轻声自语时温和接话。"
+    }
+  ],
+  "hubPages": {
+    "recipesTitle": "DuFlex 场景配方总库",
+    "recipesSubtitle": "汇集 OpenBMB 社区共创的 MiniCPM-o 5.5 全双工场景配方。切换下方赛道或检索传感器关键词，点击任意配方进入三级详情页获取完整 YAML/JSON 配置。",
+    "eventsTitle": "线下共创活动档案馆",
+    "eventsSubtitle": "每一场线下局都是真实的端侧刷机与场景共创实验室。点击任意一场活动进入三级专页查看现场议程、场地详情与当晚沉淀的开源配方。",
+    "aboutTitle": "DuFlex 范式与零后端社区架构",
+    "aboutSubtitle": "为什么全双工端侧大模型需要一套“何时闭嘴、何时搭手”的场景档案馆？以及各地 OpenBMB 社区大使如何在 30 秒内零成本复用此模板。"
+  },
+  "submitModal": {
+    "badge": "OpenBMB 社区共创通道",
+    "title": "提交我的 DuFlex 配方 / 报名线下局",
+    "subtitle": "无论你是硬核开发者还是直觉敏锐的场景玩家，都可以把“AI 何时闭嘴、何时搭把手”的好点子沉淀至展厅。",
+    "prTitle": "我是开发者 · 走 GitHub PR 提交",
+    "prDesc": "Fork 仓库并在 src/data/recipes.json 新增配置，合入后自动点亮你的贡献者署名。",
+    "prUrl": "https://github.com/Jackeyhate9/awesome-duflex",
+    "formTitle": "我是场景玩家 · 填写飞书共创表单",
+    "formDesc": "用自然语言写下场景想法或报名「北京 Vol.01 线下共创夜」，社区大使协助转化为端侧 YAML 并为你署名。",
+    "formUrl": "#"
+  },
+  "footer": {
+    "brandSubtitle": "OpenBMB Community Showcase",
+    "tagline": "Built for AI for Lives · 欢迎各地 OpenBMB 社区大使 Fork 此模板",
+    "officialUrl": "https://openbmb.cn/",
+    "githubUrl": "https://github.com/Jackeyhate9/awesome-duflex",
+    "communityUrl": "#",
+    "contactEmail": "mailto:community@example.com"
+  }
+}

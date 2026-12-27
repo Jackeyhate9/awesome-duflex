@@ -1,0 +1,28 @@
+media:
+  - name: images
+    label: 封面图片库 (public/images)
+    input: public/images
+    output: ./images
+    extensions: [png, jpg, jpeg, webp, svg]
+  - name: videos
+    label: 演示视频库 (public/videos)
+    input: public/videos
+    output: ./videos
+    extensions: [mp4, webm, gif]
+
+content:
+  - name: site
+    label: 全站首页与通用文案 (site.json)
+    type: file
+    path: src/data/site.json
+    format: json
+  - name: recipes
+    label: 场景配方列表 (recipes.json)
+    type: file
+    path: src/data/recipes.json
+    format: json
+  - name: events
+    label: 线下活动列表 (events.json)
+    type: file
+    path: src/data/events.json
+    format: json

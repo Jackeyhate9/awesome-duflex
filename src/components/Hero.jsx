@@ -1,43 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-
-const IMPACT_METRICS = [
-  {
-    number: '12+',
-    label: '精选场景配方',
-    sub: '点击浏览 4 大赛道目录 →',
-    featured: true,
-    to: '/recipes',
-  },
-  {
-    number: '3 场',
-    label: '线下共创局',
-    sub: '查看活动排期与沉淀档案 →',
-    featured: false,
-    to: '/events',
-  },
-  {
-    number: '100%',
-    label: '端侧隐私与开源',
-    sub: '了解 DuFlex 三态技术范式 →',
-    featured: false,
-    to: '/about',
-  },
-  {
-    number: '0 成本',
-    label: '后端部署开销',
-    sub: '30 秒改 JSON · 大使零门槛复用 →',
-    featured: false,
-    to: '/about',
-  },
-];
+import siteData from '../data/site.json';
 
 export default function Hero({ firstRecruitingEventId = 'beijing-vol-01' }) {
+  const hero = siteData.hero || {};
+  const metrics = Array.isArray(hero.metrics) ? hero.metrics : [];
+
   return (
     <section className="relative overflow-hidden">
       <div className="bmb-hero-canvas relative overflow-hidden border-b border-[#E3ECF9] pt-12 pb-20 sm:pt-20 sm:pb-24">
-        {/* Sweeping Luminous Arc + OpenBMB 3D Prism Sculpture */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 560"
@@ -98,27 +70,27 @@ export default function Hero({ firstRecruitingEventId = 'beijing-vol-01' }) {
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#C6D7F5] bg-white/80 px-4 py-1.5 text-xs font-medium text-[#3B4E8F] shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#315EFE]" />
               <span className="font-display tracking-wide text-[#27417B]">
-                MiniCPM-o 5.5
+                {hero.modelName || 'MiniCPM-o 5.5'}
               </span>
               <span className="text-[#B6C3DC]">·</span>
-              <span className="text-[#59688A]">全双工端侧场景配方展厅</span>
+              <span className="text-[#59688A]">
+                {hero.pillTag || '全双工端侧场景配方展厅'}
+              </span>
             </div>
 
             <h1 className="bmb-hero-title text-4xl font-semibold tracking-[0.02em] sm:text-5xl md:text-[62px] md:leading-[1.22]">
-              给端侧 AI 装上“眼力见”
+              {hero.title || '给端侧 AI 装上“眼力见”'}
             </h1>
 
             <p className="mt-2.5 font-display text-base tracking-[0.03em] text-[#697BA7] sm:text-xl">
-              DuFlex Recipes for{' '}
+              {hero.enSubtitlePrefix || 'DuFlex Recipes for'}{' '}
               <span className="font-medium text-[#3F60A8]">
-                Full-Duplex Edge Intelligence
+                {hero.enSubtitleHighlight || 'Full-Duplex Edge Intelligence'}
               </span>
             </p>
 
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#464C5E] sm:text-base sm:leading-8">
-              面向 <span className="font-medium text-[#20293D]">MiniCPM-o 5.5</span> 与{' '}
-              <span className="font-medium text-[#2F57C9]">DuFlex</span>{' '}
-              范式的开源场景配方库。探索全双工交互的“静默”与“干预”边界，连接线下共创与线上沉淀。
+              {hero.subtitle}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:mt-10 sm:flex-row sm:gap-5">
@@ -126,7 +98,7 @@ export default function Hero({ firstRecruitingEventId = 'beijing-vol-01' }) {
                 to="/recipes"
                 className="bmb-btn-primary group inline-flex h-[52px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-full px-8 text-base font-medium text-white transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99] sm:h-[54px] sm:w-auto sm:min-w-[244px] sm:text-[17px]"
               >
-                <span>探索场景配方</span>
+                <span>{hero.primaryBtnText || '探索场景配方'}</span>
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
 
@@ -134,7 +106,7 @@ export default function Hero({ firstRecruitingEventId = 'beijing-vol-01' }) {
                 to={`/events/${firstRecruitingEventId}`}
                 className="group inline-flex h-[52px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-full border-[1.5px] border-[#3A5CE4] bg-white/80 px-8 text-base font-medium text-[#2F57C9] shadow-bmb-secondary backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] hover:bg-white sm:h-[54px] sm:w-auto sm:min-w-[244px] sm:text-[17px]"
               >
-                <span>报名北京线下共创</span>
+                <span>{hero.secondaryBtnText || '报名北京线下共创'}</span>
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -142,13 +114,12 @@ export default function Hero({ firstRecruitingEventId = 'beijing-vol-01' }) {
         </div>
       </div>
 
-      {/* Clickable Bento Impact Strip -> Navigates to corresponding Level-2 Hubs */}
       <div className="relative z-20 mx-auto -mt-10 max-w-[1250px] px-4 sm:-mt-12 sm:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {IMPACT_METRICS.map((item) => (
+          {metrics.map((item, idx) => (
             <Link
-              key={item.label}
-              to={item.to}
+              key={`${item.label}-${idx}`}
+              to={item.to || '/recipes'}
               className={`group rounded-[26px] p-6 shadow-bmb-card transition-all duration-200 hover:-translate-y-1 hover:shadow-bmb-hover ${
                 item.featured
                   ? 'bmb-featured-stat border border-white/80 backdrop-blur-md'

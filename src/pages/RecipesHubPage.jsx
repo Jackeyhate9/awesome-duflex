@@ -4,6 +4,7 @@ import { Filter, Plus, Search, Sparkles, X } from 'lucide-react';
 import Breadcrumb from '../components/Breadcrumb.jsx';
 import RecipeCard from '../components/RecipeCard.jsx';
 import { SCENARIO_TRACKS, getTrackBySlug } from '../data/tracks.js';
+import siteData from '../data/site.json';
 
 /**
  * Level-2 Page: Scenario Recipes Hub & Track Directory (`/recipes` and `/recipes/track/:trackSlug`)
@@ -86,13 +87,14 @@ export default function RecipesHubPage({ recipes, onOpenSubmit }) {
               <h1 className="bmb-section-title mt-3 text-2xl font-semibold tracking-tight sm:text-4xl">
                 {currentTrack
                   ? `${currentTrack.name} · 场景配方专题`
-                  : 'DuFlex 场景配方总库'}
+                  : siteData.hubPages?.recipesTitle || 'DuFlex 场景配方总库'}
               </h1>
 
               <p className="mt-2.5 text-sm leading-7 text-[#464C5E]">
                 {currentTrack
                   ? currentTrack.principle
-                  : '汇集 OpenBMB 社区共创的 MiniCPM-o 5.5 全双工场景配方。切换下方赛道或检索传感器关键词，点击任意配方进入三级详情页获取完整 YAML/JSON 配置。'}
+                  : siteData.hubPages?.recipesSubtitle ||
+                    '汇集 OpenBMB 社区共创的 MiniCPM-o 5.5 全双工场景配方。切换下方赛道或检索传感器关键词，点击任意配方进入三级详情页获取完整 YAML/JSON 配置。'}
               </p>
             </div>
 
