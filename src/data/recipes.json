@@ -1,0 +1,127 @@
+[
+  {
+    "id": "video-music-silent-buddy",
+    "title": "剪辑与音乐创作静音搭子",
+    "category": "内容创作",
+    "author": "@陈远 · 北京局 Vol.01",
+    "model": "MiniCPM-o 5.5",
+    "coverImage": "",
+    "videoUrl": "",
+    "runtime": "CPMo-Desktop · 8GB VRAM",
+    "latency": "68ms 端侧采样",
+    "tokenSaving": "对比纯云端方案：预计节省 94% Token 消耗（音视频流 100% 本地丢弃，零上传）",
+    "demoMeta": {
+      "duration": "00:15",
+      "sceneTitle": "Final Cut Pro 时间轴卡点 · 连续第 4 次倒回同一小节",
+      "signalTrace": "Audio: 鼓点瞬态偏移 +140ms | Mic: 捕获轻叹气 (0.8s) | Gaze: 锁定副歌切片"
+    },
+    "states": {
+      "silent": "时间轴顺畅播放、正常拖动粗剪或监听混音母带时，绝对闭嘴不抢耳道",
+      "trigger": "同一 5 秒片段反复回放 ≥ 3 次且麦克风捕捉到叹气，或检测到音画鼓点断层时轻声开口",
+      "background": "CPMo-Desktop 自动扫描本地素材库，按 BPM 与色温拉取 3 条备用空镜与过渡音效"
+    },
+    "ruleSummary": "通过端侧全双工同时监听系统内录轨、时间轴光标驻留与创作者呼吸声。心流顺畅时做彻底的“隐形人”；仅在剪辑卡壳受挫的瞬间递上一句短促建议与备选切片，绝不用长篇废话打断听觉审美。",
+    "configFormat": "yaml",
+    "configCode": "recipe_id: duflex.creative.edit_silent_buddy\nmodel: openbmb/MiniCPM-o-5.5-int4\nparadigm: DuFlex-FullDuplex-v1\n\nsensors:\n  screen_capture:\n    fps: 2\n    roi: timeline_playhead\n  system_audio: loopback_low_latency\n  microphone: vad_breath_and_sigh\n\nduflex_policy:\n  silent_gate:\n    - playhead_moving_forward == true\n    - audio_mastering_active == true\n    - time_since_last_intervention < 180s\n\n  intervention_trigger:\n    any_of:\n      - loop_replay_count(window=12s) >= 3 and mic.event == 'sigh'\n      - av_transient_offset_ms > 120 and cursor_idle_ms > 3500\n    voice_style:\n      tone: calm_whisper\n      max_duration_sec: 3.5\n      interruptible_by_keystroke: true\n\nbackground_worker:\n  runner: CPMo-Desktop\n  actions:\n    - index_local_broll: ['~/Movies/B-Roll', '~/Music/SFX']\n    - match_bpm_and_lut: top_k=3\n    - stage_to_floating_dock: silent_Toast"
+  },
+  {
+    "id": "moba-anti-disturb-coach",
+    "title": "MOBA 电竞防打扰教练",
+    "category": "游戏娱乐",
+    "author": "@林野 · 线上黑客松优胜",
+    "model": "MiniCPM-o 5.5",
+    "coverImage": "",
+    "videoUrl": "",
+    "runtime": "CPMo-Desktop · 6GB VRAM",
+    "latency": "42ms 帧级感知",
+    "tokenSaving": "对比纯云端方案：预计节省 96% Token 消耗（60fps 团战画面无需推流上云）",
+    "demoMeta": {
+      "duration": "00:15",
+      "sceneTitle": "河道团战阵亡黑屏 · 复活倒计时 28 秒黄金复盘窗",
+      "signalTrace": "Screen: 灰度复活遮罩检出 | APM: 310 -> 18 | Voice: 情绪平稳可接收复盘"
+    },
+    "states": {
+      "silent": "对线补刀、野区遭遇与高强度团战期物理级静音，零弹窗、零语音干扰操作",
+      "trigger": "仅在阵亡黑屏或读条回城的黄金空窗期，用 3 秒极简语音复盘刚刚的技能交错失误",
+      "background": "CPMo-Desktop 在后台自动为多杀高光、关键掉点与闪现空大打上本地录像时间戳"
+    },
+    "ruleSummary": "传统游戏 AI 最蠢的地方就是在你丝血操作时喋喋不休。DuFlex 范式通过端侧视觉实时识别血条、技能冷却与屏幕饱和度变化，团战期间锁死输出通道，只在灰度黑屏或泉水补给时做“三秒钟一针见血”的战术点拨。",
+    "configFormat": "yaml",
+    "configCode": "recipe_id: duflex.gaming.moba_tactical_coach\nmodel: openbmb/MiniCPM-o-5.5-int4\nparadigm: DuFlex-FullDuplex-v1\n\nsensors:\n  screen_capture:\n    fps: 10\n    directx_hook: borderless_window\n  input_telemetry:\n    track_apm: true\n\nduflex_policy:\n  silent_gate:\n    - combat_intensity_score > 0.25\n    - apm_rolling_5s > 140\n    - teamfight_audio_peak == true\n\n  intervention_trigger:\n    any_of:\n      - screen_state == 'respawn_grayscale' and respawn_timer_sec >= 8\n      - player_action == 'recalling_to_fountain'\n    voice_style:\n      tone: crisp_coach\n      max_words: 22\n      example: '刚才闪现早交了半秒，对面控制还没交，复活先把真眼补在河道草。'\n\nbackground_worker:\n  runner: CPMo-Desktop\n  actions:\n    - clip_replay_buffer: pre_12s_post_4s\n    - write_markdown_timeline: '~/Videos/CPMo-Highlights/match_notes.md'"
+  },
+  {
+    "id": "elder-low-intrusion-companion",
+    "title": "独居长辈低打扰陪伴",
+    "category": "生活陪伴",
+    "author": "@苏禾 · 北京局 Vol.01",
+    "model": "MiniCPM-o 5.5",
+    "coverImage": "",
+    "videoUrl": "",
+    "runtime": "Mini-PC 端侧盒子 · 纯离线",
+    "latency": "110ms 声学唤醒",
+    "tokenSaving": "对比纯云端方案：预计节省 91% Token 消耗（客厅全天候环境音 0 字节外传）",
+    "demoMeta": {
+      "duration": "00:15",
+      "sceneTitle": "傍晚客厅电视关闭后 · 连续 40 分钟静默与一声轻叹",
+      "signalTrace": "Ambient: 电视伴音消失 | Silence: 42m18s | BioAudio: 叹息检出 -> 温和切入"
+    },
+    "states": {
+      "silent": "长辈专心看戏曲电视、午休打盹或与邻里通电话时安静守候，绝不主动插嘴惊扰",
+      "trigger": "关电视后长时间沉默并听到叹气，或轻声念叨“今天几号/药放哪了”时无需唤醒词自然接话",
+      "background": "CPMo-Desktop 纯本地加密生成每日情绪波动、作息与用药打卡摘要，仅同步子女端局域网"
+    },
+    "ruleSummary": "去掉生硬冰冷的“嘿，小X”唤醒词门槛，也拒绝没话找话的机器聒噪。依托端侧全双工长时声学状态机，区分“怡然自得的安静”与“落寞无助的叹息”，像懂分寸的晚辈一样在客厅搭一句家常怀旧话。",
+    "configFormat": "yaml",
+    "configCode": "recipe_id: duflex.life.elder_warm_companion\nmodel: openbmb/MiniCPM-o-5.5-q4_k_m\nparadigm: DuFlex-FullDuplex-v1\nprivacy_mode: strict_airgapped_local\n\nsensors:\n  far_field_mic:\n    wakeword_required: false\n    acoustic_scene_classifier: ['tv_drama', 'phone_call', 'snoring', 'sigh', 'self_talk']\n\nduflex_policy:\n  silent_gate:\n    - acoustic_scene in ['tv_drama', 'phone_call', 'snoring']\n    - local_time between '12:30' and '14:00'\n\n  intervention_trigger:\n    any_of:\n      - post_tv_silence_min >= 30 and mic.event == 'sigh'\n      - self_talk_intent in ['date_query', 'medication_search', 'weather_mutter']\n    voice_style:\n      tone: warm_familial_slow\n      speech_rate: 0.88\n      topic_seed: 'family_album_nostalgia'\n\nbackground_worker:\n  runner: CPMo-Desktop\n  actions:\n    - log_mood_digest_encrypted: '~/CPMo-Care/daily_digest.enc'\n    - medication_check_reminder: passive_confirm"
+  },
+  {
+    "id": "late-night-coding-guardian",
+    "title": "深夜写代码防猝死监督",
+    "category": "效率办公",
+    "author": "@周舟 · 社区核心贡献者",
+    "model": "MiniCPM-o 5.5",
+    "coverImage": "",
+    "videoUrl": "",
+    "runtime": "CPMo-Desktop · Mac M3 Max",
+    "latency": "85ms 终端联觉",
+    "tokenSaving": "对比纯云端方案：预计节省 92% Token 消耗（私有业务源码与报错栈永不出本机）",
+    "demoMeta": {
+      "duration": "00:15",
+      "sceneTitle": "凌晨 01:45 终端连续 6 次段错误 · 猛敲退格键抓狂瞬间",
+      "signalTrace": "Pose: 连续静坐 124min | Terminal: Exit Code 139 x6 | Keystroke: 狂暴退格"
+    },
+    "states": {
+      "silent": "高速盲打敲键盘进入心流、单步 Debug 顺畅推进时彻底静默，绝不弹右下角通知",
+      "trigger": "连续 2 小时未离座，或深夜同一报错重跑失败 ≥ 5 次伴随急促敲击/啧声时温和劝退喝水",
+      "background": "CPMo-Desktop 在你起身接水期间，后台自动聚合报错栈、关联 git diff 并生成最小复现线索"
+    },
+    "ruleSummary": "把定时闹钟式的“粗暴番茄钟”升级为真正看懂你工作状态的端侧搭档。你顺风顺水写代码时绝不打断心流；当你凌晨两点钻进牛角尖反复编译失败时，及时喊你起来喝口温水，顺手把报错日志梳理干净等你回来。",
+    "configFormat": "yaml",
+    "configCode": "recipe_id: duflex.work.late_night_code_guardian\nmodel: openbmb/MiniCPM-o-5.5-mlx\nparadigm: DuFlex-FullDuplex-v1\n\nsensors:\n  webcam_presence:\n    fps: 0.5\n    detect: ['seated_duration', 'rubbing_temples']\n  keyboard_cadence: flow_vs_rage_backspace\n  terminal_pipe: zsh_exit_code_hook\n\nduflex_policy:\n  silent_gate:\n    - typing_flow_state == 'deep_focus'\n    - last_build_status == 0\n\n  intervention_trigger:\n    any_of:\n      - seated_continuous_min >= 120 and typing_pause_sec >= 6\n      - consecutive_build_failures >= 5 and (keyboard_cadence == 'rage' or mic.event == 'groan')\n    voice_style:\n      tone: gentle_peer\n      prompt: '先别死磕这行指针了，起来接杯温水歇三分钟，我帮你把刚才那 5 次报错和 git diff 对齐一下。'\n\nbackground_worker:\n  runner: CPMo-Desktop\n  actions:\n    - correlate_stderr_with_git_diff: last_30_min\n    - draft_root_cause_card: '~/Desktop/.cpmo/crash_triage.md'"
+  },
+  {
+    "id": "offline-meeting-wingman",
+    "title": "线下会议实时“接话”助理",
+    "category": "效率办公",
+    "author": "@顾言 · 北京局 Vol.01",
+    "model": "MiniCPM-o 5.5",
+    "coverImage": "",
+    "videoUrl": "",
+    "runtime": "CPMo-Desktop · 轻薄本 NPU+GPU",
+    "latency": "55ms 声纹点名响应",
+    "tokenSaving": "对比纯云端方案：预计节省 89% Token 消耗（保密会议纪要全程飞行模式可用）",
+    "demoMeta": {
+      "duration": "00:15",
+      "sceneTitle": "架构评审会突然被总监点名 · 涉及跨组陌生缩写词",
+      "signalTrace": "Diarization: 检出关键词“顾言你怎么看” | Jargon: 命中盲区词条 -> 角落浮现 3 要点"
+    },
+    "states": {
+      "silent": "他人常规发言与拉锯讨论时零声响静默旁听，屏幕保持干净，不抢占会议视线",
+      "trigger": "声学捕捉到点你名字、视线停顿，或出现跨部门专业缩写盲区时，屏幕角落无声浮现 3 个接话要点",
+      "background": "CPMo-Desktop 实时区分发言人声纹，后台对齐本地项目周报并自动拆解会后 Owner 待办清单"
+    },
+    "ruleSummary": "线下开会偶尔走神不可怕，可怕的是突然被 Cue 时大脑空白。DuFlex 在此场景切换为“耳听眼显”的静默模态——不外放一丁点声音，只在你被点名或遇到陌生黑话的 0.5 秒内，结合本机文档在屏幕边缘递上三行救场提纲。",
+    "configFormat": "json",
+    "configCode": "{\n  \"recipeId\": \"duflex.work.meeting_wingman\",\n  \"model\": \"openbmb/MiniCPM-o-5.5-int4\",\n  \"paradigm\": \"DuFlex-SilentHUD-v1\",\n  \"audioOutput\": \"disabled_strictly\",\n  \"sensors\": {\n    \"micArray\": \"speaker_diarization_stream\",\n    \"localKnowledgeBase\": [\"~/Work/PRD\", \"~/Work/WeeklyReports\"]\n  },\n  \"duflexPolicy\": {\n    \"silentGate\": {\n      \"otherSpeakerActive\": true,\n      \"hudDefaultState\": \"hidden\"\n    },\n    \"interventionTrigger\": {\n      \"mentionKeywords\": [\"顾言\", \"客户端这边\", \"端侧延迟怎么算\"],\n      \"unknownAcronymDetected\": true,\n      \"hudAction\": {\n        \"position\": \"bottom-right-subtle\",\n        \"bulletLimit\": 3,\n        \"maxCharsPerBullet\": 26,\n        \"autoDismissSec\": 18\n      }\n    }\n  },\n  \"backgroundWorker\": {\n    \"runner\": \"CPMo-Desktop\",\n    \"exportActionItems\": \"~/Work/Meetings/action_items_today.md\"\n  }\n}"
+  }
+]

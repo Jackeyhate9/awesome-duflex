@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <rect width="36" height="36" rx="10" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="35" height="35" rx="9.5" stroke="#DCE6F7"/>
+  <!-- OpenBMB signature woven modular bricks (#315EFE + #00D3ED) -->
+  <rect x="7" y="7.5" width="9" height="3.2" rx="1.6" fill="#315EFE"/>
+  <rect x="17.8" y="7.5" width="9" height="3.2" rx="1.6" fill="#00D3ED"/>
+  <rect x="10.2" y="12" width="9" height="3.2" rx="1.6" fill="#315EFE"/>
+  <rect x="21" y="12" width="8" height="3.2" rx="1.6" fill="#00D3ED"/>
+  <rect x="7" y="16.5" width="9" height="3.2" rx="1.6" fill="#315EFE"/>
+  <rect x="17.8" y="16.5" width="9" height="3.2" rx="1.6" fill="#00D3ED"/>
+  <rect x="10.2" y="21" width="9" height="3.2" rx="1.6" fill="#315EFE"/>
+  <rect x="21" y="21" width="8" height="3.2" rx="1.6" fill="#00D3ED"/>
+  <rect x="7" y="25.5" width="9" height="3.2" rx="1.6" fill="#315EFE"/>
+  <rect x="17.8" y="25.5" width="9" height="3.2" rx="1.6" fill="#00D3ED"/>
+</svg>

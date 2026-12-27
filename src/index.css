@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: #f7f8f9;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f7f8f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(117, 127, 156, 0.28);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(58, 92, 228, 0.45);
+  }
+}
+
+/* OpenBMB Hero Multi-Radial Sky Canvas (exact match to openbmb.cn) */
+.bmb-hero-canvas {
+  background:
+    radial-gradient(85% 58% at 50% 79%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 24%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(65% 80% at 82% 34%, rgba(196, 217, 250, 0.52) 0%, rgba(220, 233, 252, 0.26) 44%, rgba(255, 255, 255, 0) 78%),
+    radial-gradient(54% 66% at 10% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(112deg, #f8faff 0%, #f4f7fc 38%, #eaf1fc 72%, #dfe9f9 100%);
+}
+
+/* OpenBMB Signature Primary Capsule Button Gradient */
+.bmb-btn-primary {
+  background-image: linear-gradient(
+    210deg,
+    rgb(146, 202, 255) 6%,
+    rgb(63, 125, 240) 27%,
+    rgb(58, 92, 228) 65%,
+    rgb(33, 102, 238) 88%,
+    rgb(146, 202, 255) 100%
+  );
+  box-shadow: 1px 2px 14px rgba(63, 125, 240, 0.34);
+}
+
+.bmb-btn-primary:hover {
+  box-shadow: 1px 4px 20px rgba(58, 92, 228, 0.44);
+}
+
+/* OpenBMB Hero Metallic Slate-Blue Title Gradient */
+.bmb-hero-title {
+  background-image: linear-gradient(
+    90deg,
+    rgb(48, 69, 122) 0%,
+    rgb(86, 106, 156) 48%,
+    rgb(105, 123, 167) 76%,
+    rgb(132, 148, 188) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* OpenBMB Section Heading Gradient (#20293D -> #3B4E7F) */
+.bmb-section-title {
+  background-image: linear-gradient(90deg, rgb(32, 41, 61) 0%, rgb(59, 78, 127) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* OpenBMB Featured Dashboard Ice-Blue Card */
+.bmb-featured-stat {
+  background: linear-gradient(
+    135deg,
+    rgba(146, 202, 255, 0.46) 0%,
+    rgba(235, 245, 255, 0.72) 55%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+}

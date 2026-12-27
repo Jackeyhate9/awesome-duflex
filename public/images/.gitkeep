@@ -1,0 +1,1 @@
+# 将配方的封面图（如 .png / .jpg / .webp）放在此目录，并在 src/data/recipes.json 中填写 "./images/文件名.png"

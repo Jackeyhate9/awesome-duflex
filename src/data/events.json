@@ -1,0 +1,32 @@
+[
+  {
+    "id": "beijing-vol-01",
+    "issue": "Vol.01",
+    "city": "北京 · 中关村",
+    "date": "2026.05.16（周六）19:00 - 22:30",
+    "title": "北京 Vol.01：DuFlex 场景共创夜",
+    "status": "招募中",
+    "statusType": "recruiting",
+    "coverImage": "",
+    "videoUrl": "",
+    "highlight": "拒绝 PPT 空谈！带上笔记本现场刷入 MiniCPM-o 5.5 端侧镜像，3 小时打磨出你的第一个“有眼力见”全双工配方，当晚直接 PR 合入展厅。",
+    "tags": ["线下夜场 Build", "限额 35 人", "现场算力补贴", "大使面对面"],
+    "ctaText": "锁定线下席位",
+    "ctaLink": "#"
+  },
+  {
+    "id": "online-hackathon-vol-00",
+    "issue": "Genesis · 00",
+    "city": "线上 · Discord & 飞书",
+    "date": "2026.04.18 - 04.20（48h）",
+    "title": "往期线上黑客松：寻找端侧全双工的“静默边界”",
+    "status": "已沉淀 6 个配方",
+    "statusType": "archived",
+    "coverImage": "",
+    "videoUrl": "",
+    "highlight": "来自 9 座城市的 74 位独立开发者围绕“AI 何时该闭嘴”展开 48 小时极限实验，跑通 CPMo-Desktop 本地钩子协议，首批高赞配方已收录至上方展厅。",
+    "tags": ["74 位共创者", "已沉淀 6 个配方", "100% 开源复现"],
+    "ctaText": "回看沉淀配方",
+    "ctaLink": "#recipes"
+  }
+]
