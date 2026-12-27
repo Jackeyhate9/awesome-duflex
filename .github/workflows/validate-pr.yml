@@ -1,0 +1,72 @@
+name: PR Submission Guardrails
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-submission:
+    name: validate-submission
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Enforce Path Whitelist for External Contributors
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != github.repository_owner
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "Checking modified files against community submission whitelist..."
+          CHANGED_FILES=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          echo "$CHANGED_FILES"
+          VIOLATIONS=0
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            case "$file" in
+              src/data/recipes.json|src/data/events.json)
+                echo "  [OK] Data file: $file"
+                ;;
+              public/images/*.png|public/images/*.jpg|public/images/*.jpeg|public/images/*.webp|public/images/*.svg)
+                echo "  [OK] Cover image: $file"
+                ;;
+              public/videos/*.mp4|public/videos/*.webm|public/videos/*.gif)
+                echo "  [OK] Demo video/GIF: $file"
+                ;;
+              *)
+                echo "::error file=$file::[安全门禁拦截] 外部社区 PR 仅允许修改 src/data/recipes.json、src/data/events.json 及上传 public/images/ 或 public/videos/ 素材，禁止修改源码或构建配置 ($file)。如需改进网站组件请先提 Issue 联系仓库维护者。"
+                VIOLATIONS=$((VIOLATIONS + 1))
+                ;;
+            esac
+          done <<< "$CHANGED_FILES"
+
+          if [ "$VIOLATIONS" -gt 0 ]; then
+            echo "❌ 检测到 $VIOLATIONS 个越权修改文件，已自动拦截。"
+            exit 1
+          fi
+          echo "✅ 文件修改范围符合社区投稿白名单！"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate JSON Schema, URLs & Asset Sizes
+        run: npm run validate
+
+      - name: Verify Production Build
+        run: npm run build
