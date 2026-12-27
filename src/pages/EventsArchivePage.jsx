@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Calendar,
@@ -6,17 +7,17 @@ import {
   MapPin,
   Radio,
 } from 'lucide-react';
-import OpenBMBMark from './OpenBMBMark.jsx';
+import Breadcrumb from '../components/Breadcrumb.jsx';
+import OpenBMBMark from '../components/OpenBMBMark.jsx';
 import { sanitizeUrl } from '../utils/urlSafety.js';
 
-function EventCard({ event, onOpenSubmit }) {
+function EventTimelineItem({ event, recipeCount }) {
   const [imgError, setImgError] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
   const isRecruiting = event.statusType === 'recruiting';
   const rawCover = sanitizeUrl(event.coverImage, '');
   const rawVideo = sanitizeUrl(event.videoUrl, '');
-  const safeCtaLink = sanitizeUrl(event.ctaLink, '#recipes');
   const hasValidCover = Boolean(rawCover) && !imgError;
   const hasValidVideo = Boolean(rawVideo) && !videoError;
 
@@ -25,7 +26,7 @@ function EventCard({ event, onOpenSubmit }) {
     setVideoError(false);
   }, [rawCover, rawVideo]);
 
-  const renderEventMedia = () => {
+  const renderMedia = () => {
     if (hasValidVideo) {
       return (
         <video
@@ -91,7 +92,6 @@ function EventCard({ event, onOpenSubmit }) {
 
   return (
     <div className="relative pl-9 sm:pl-12">
-      {/* Timeline Node Dot (OpenBMB Cobalt #315EFE) */}
       <span
         className={`absolute left-1 top-8 flex h-5 w-5 items-center justify-center rounded-full border sm:left-2 ${
           isRecruiting
@@ -106,21 +106,19 @@ function EventCard({ event, onOpenSubmit }) {
         />
       </span>
 
-      {/* Event Card */}
-      <div
-        className={`overflow-hidden rounded-[28px] border p-3.5 shadow-bmb-card transition-all duration-300 hover:shadow-bmb-hover ${
+      <Link
+        to={`/events/${event.id}`}
+        className={`group block overflow-hidden rounded-[28px] border p-3.5 shadow-bmb-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-bmb-hover ${
           isRecruiting
             ? 'border-[#C9DBFB] bg-white'
             : 'border-white bg-white/95'
         }`}
       >
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          {/* Left Visual Poster */}
           <div className="overflow-hidden rounded-[22px] lg:col-span-4">
-            {renderEventMedia()}
+            {renderMedia()}
           </div>
 
-          {/* Right Event Details */}
           <div className="flex flex-col justify-between p-2 sm:p-4 lg:col-span-8">
             <div>
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -148,29 +146,15 @@ function EventCard({ event, onOpenSubmit }) {
                   </span>
                 </div>
 
-                {isRecruiting ? (
-                  <button
-                    type="button"
-                    onClick={onOpenSubmit}
-                    className="bmb-btn-primary inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2 text-xs font-medium text-white transition-transform hover:scale-[1.02] sm:text-sm"
-                  >
-                    <span>{event.ctaText || '立即报名'}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                ) : (
-                  <a
-                    href={safeCtaLink}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D8E1F0] bg-[#F8FAFD] px-4 py-1.5 text-xs font-medium text-[#464C5E] transition-colors hover:border-[#3A5CE4] hover:text-[#2F57C9]"
-                  >
-                    <span>{event.ctaText || '查看沉淀配方'}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#D8E2F3] bg-[#F8FAFD] px-4 py-1.5 text-xs font-medium text-[#2F57C9] transition-colors group-hover:border-[#315EFE] group-hover:bg-[#315EFE] group-hover:text-white">
+                  <span>活动详情与产出（{recipeCount}）</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
               </div>
 
-              <h3 className="mt-3 text-lg font-semibold text-[#20293D] sm:text-xl">
+              <h2 className="mt-3 text-lg font-semibold text-[#20293D] transition-colors group-hover:text-[#315EFE] sm:text-xl">
                 {event.title}
-              </h3>
+              </h2>
 
               <p className="mt-2 text-sm leading-7 text-[#464C5E]">
                 {event.highlight}
@@ -191,46 +175,99 @@ function EventCard({ event, onOpenSubmit }) {
             )}
           </div>
         </div>
-      </div>
+      </Link>
     </div>
   );
 }
 
-export default function OfflineArchive({ events, onOpenSubmit }) {
+/**
+ * Level-2 Page: Offline Co-Creation Events Archive (`/events`)
+ */
+export default function EventsArchivePage({ events, recipes }) {
+  const [statusFilter, setStatusFilter] = useState('all');
+
+  const filteredEvents = useMemo(() => {
+    if (statusFilter === 'all') return events;
+    return events.filter((e) => e.statusType === statusFilter);
+  }, [events, statusFilter]);
+
+  const recipeCountMap = useMemo(() => {
+    const map = {};
+    for (const ev of events) {
+      map[ev.id] = recipes.filter((r) => r.eventId === ev.id).length;
+    }
+    return map;
+  }, [events, recipes]);
+
   return (
-    <section id="archive" className="scroll-mt-24 py-16 sm:py-24">
+    <div className="pt-8 pb-20 sm:pt-12 sm:pb-28">
       <div className="mx-auto max-w-[1250px] px-4 sm:px-8">
-        {/* Header & Closed-loop Strip */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <h2 className="bmb-section-title text-3xl font-semibold tracking-tight sm:text-[40px] sm:leading-[54px]">
-              线下活动档案馆
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#757F9C] sm:text-[15px]">
-              构建面壁社区「线下带机共创 → 现场调通 YAML → 线上开源沉淀」的飞轮闭环。
-            </p>
+        <Breadcrumb items={[{ label: '线下活动档案馆' }]} />
+
+        {/* Header Card */}
+        <div className="rounded-[30px] border border-white bg-white p-6 shadow-bmb-card sm:p-9">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <h1 className="bmb-section-title text-2xl font-semibold tracking-tight sm:text-4xl">
+                线下共创活动档案馆
+              </h1>
+              <p className="mt-2.5 max-w-2xl text-sm leading-7 text-[#464C5E]">
+                每一场线下局都是真实的端侧刷机与场景共创实验室。点击任意一场活动进入三级专页查看现场议程、场地详情与当晚沉淀的开源配方。
+              </p>
+            </div>
+
+            <div className="inline-flex flex-wrap items-center gap-2 self-start rounded-full border border-[#DCE6F7] bg-[#F7FAFF] px-4 py-2 text-xs font-medium text-[#464C5E] lg:self-auto">
+              <span className="text-[#2F57C9]">① 线下实机刷入</span>
+              <span className="text-[#B8C4DC]">→</span>
+              <span className="text-[#20293D]">② 现场打磨边界</span>
+              <span className="text-[#B8C4DC]">→</span>
+              <span className="text-[#0E8A5B]">③ PR 永久归档</span>
+            </div>
           </div>
 
-          <div className="inline-flex flex-wrap items-center gap-2 self-start rounded-full border border-[#DCE6F7] bg-white px-4 py-2 text-xs font-medium text-[#464C5E] shadow-sm lg:self-auto">
-            <span className="text-[#2F57C9]">① 线下实机刷入</span>
-            <span className="text-[#B8C4DC]">→</span>
-            <span className="text-[#20293D]">② 现场打磨边界</span>
-            <span className="text-[#B8C4DC]">→</span>
-            <span className="text-[#0E8A5B]">③ PR 永久归档</span>
+          {/* Filter Pills */}
+          <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#EFF3FA] pt-5">
+            {[
+              { id: 'all', label: `全部活动 (${events.length})` },
+              {
+                id: 'recruiting',
+                label: `招募中 (${events.filter((e) => e.statusType === 'recruiting').length})`,
+              },
+              {
+                id: 'archived',
+                label: `往期沉淀 (${events.filter((e) => e.statusType === 'archived').length})`,
+              },
+            ].map((tab) => {
+              const active = statusFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`rounded-full px-4 py-2 text-xs font-medium transition-all sm:text-sm ${
+                    active
+                      ? 'bmb-btn-primary text-white'
+                      : 'border border-[#E4EAF5] bg-[#F8FAFD] text-[#464C5E] hover:bg-white hover:text-[#0C0D15]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Timeline */}
+        {/* Timeline List */}
         <div className="relative mt-10 space-y-6 before:absolute before:bottom-6 before:left-[13px] before:top-6 before:w-[1.5px] before:bg-gradient-to-b before:from-[#315EFE] before:via-[#C8D6F0] before:to-transparent sm:before:left-[17px]">
-          {events.map((event) => (
-            <EventCard
+          {filteredEvents.map((event) => (
+            <EventTimelineItem
               key={event.id}
               event={event}
-              onOpenSubmit={onOpenSubmit}
+              recipeCount={recipeCountMap[event.id] || 0}
             />
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

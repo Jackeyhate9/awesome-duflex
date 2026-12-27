@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Activity,
   ArrowUpRight,
@@ -9,10 +10,6 @@ import {
 import OpenBMBMark from './OpenBMBMark.jsx';
 import { sanitizeUrl } from '../utils/urlSafety.js';
 
-/**
- * OpenBMB Official Editorial Use-Case Cover Palettes
- * (modeled directly on openbmb.cn "最新动态" pastel isometric cards)
- */
 const CATEGORY_THEMES = {
   内容创作: {
     canvas: 'from-[#EEF3FF] via-[#E5EEFD] to-[#D6E4FA]',
@@ -52,7 +49,12 @@ const CATEGORY_THEMES = {
   },
 };
 
-export default function RecipeCard({ recipe, onSelect }) {
+/**
+ * RecipeCard links directly to Level-3 `/recipes/:id`
+ * - variant="compact" (for Level-1 homepage): clean cover + title + 2-line tagline summary (zero bloat)
+ * - variant="standard" (for Level-2 scenario hub): cover + title + concise single-line tri-state preview
+ */
+export default function RecipeCard({ recipe, variant = 'standard' }) {
   const [imgError, setImgError] = useState(false);
   const rawCover = sanitizeUrl(recipe.coverImage, '');
   const hasValidCover = Boolean(rawCover) && !imgError;
@@ -63,24 +65,25 @@ export default function RecipeCard({ recipe, onSelect }) {
 
   const theme =
     CATEGORY_THEMES[recipe.category] || CATEGORY_THEMES['效率办公'];
+  const isCompact = variant === 'compact';
+
+  const summaryText =
+    recipe.tagline ||
+    `${recipe.states?.silent || ''}；${recipe.states?.trigger || ''}`;
 
   return (
-    <article
-      onClick={() => onSelect(recipe)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect(recipe);
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label={`查看配方详情：${recipe.title}`}
-      className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-white bg-white p-3.5 shadow-bmb-card transition-all duration-300 hover:-translate-y-1 hover:shadow-bmb-hover focus:outline-none focus:ring-2 focus:ring-[#315EFE]/40"
+    <Link
+      to={`/recipes/${recipe.id}`}
+      aria-label={`进入配方三级详情页：${recipe.title}`}
+      className="group flex flex-col justify-between overflow-hidden rounded-[28px] border border-white bg-white p-3.5 shadow-bmb-card transition-all duration-300 hover:-translate-y-1 hover:shadow-bmb-hover focus:outline-none focus:ring-2 focus:ring-[#315EFE]/40"
     >
       <div>
-        {/* Top Cover Thumbnail (OpenBMB 22px inner rounded artwork container, zero broken-image fallback) */}
-        <div className="relative h-40 w-full overflow-hidden rounded-[22px]">
+        {/* Top Cover Thumbnail (zero broken-image fallback) */}
+        <div
+          className={`relative w-full overflow-hidden rounded-[22px] ${
+            isCompact ? 'h-36' : 'h-40'
+          }`}
+        >
           {hasValidCover ? (
             <img
               src={rawCover}
@@ -93,13 +96,11 @@ export default function RecipeCard({ recipe, onSelect }) {
             <div
               className={`relative flex h-full w-full flex-col justify-between bg-gradient-to-br p-4 ${theme.canvas}`}
             >
-              {/* Soft radial highlight (exact openbmb.cn news thumbnail radial highlight) */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-8 -top-10 h-36 w-48 rounded-full bg-white/75 blur-xl"
               />
 
-              {/* Top-left OpenBMB mini mark + USE CASE tag */}
               <div className="relative z-10 flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <OpenBMBMark className="h-4 w-4" />
@@ -118,7 +119,6 @@ export default function RecipeCard({ recipe, onSelect }) {
                 </span>
               </div>
 
-              {/* Bottom-left Model Pill & Right Isometric 3D Module SVG (OpenBMB card artwork style) */}
               <div className="relative z-10 flex items-end justify-between">
                 <div>
                   <span className="inline-block rounded-md bg-white/85 px-2.5 py-1 font-display text-xs font-semibold text-[#27417B] shadow-sm">
@@ -129,18 +129,15 @@ export default function RecipeCard({ recipe, onSelect }) {
                   </div>
                 </div>
 
-                {/* Isometric 3D Duplex Platform Illustration */}
                 <svg
                   viewBox="0 0 110 74"
                   fill="none"
-                  className="h-16 w-24 shrink-0 transition-transform duration-300 group-hover:scale-105"
+                  className="h-14 w-22 shrink-0 transition-transform duration-300 group-hover:scale-105"
                   aria-hidden="true"
                 >
-                  {/* Base isometric slab */}
                   <polygon points="55,34 100,52 55,70 10,52" fill={theme.cubeTop} />
                   <polygon points="10,52 55,70 55,74 10,56" fill={theme.cubeLeft} />
                   <polygon points="55,70 100,52 100,56 55,74" fill={theme.cubeRight} />
-                  {/* Floating glass screen */}
                   <polygon
                     points="34,14 68,26 68,50 34,38"
                     fill="#FFFFFF"
@@ -148,7 +145,6 @@ export default function RecipeCard({ recipe, onSelect }) {
                     stroke={theme.cubeLeft}
                     strokeWidth="1.2"
                   />
-                  {/* Signal pulse ring */}
                   <circle
                     cx="76"
                     cy="24"
@@ -164,7 +160,6 @@ export default function RecipeCard({ recipe, onSelect }) {
             </div>
           )}
 
-          {/* If real coverImage is used, keep clean floating category & model pills */}
           {hasValidCover && (
             <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
               <span className="rounded-md bg-white/90 px-2.5 py-0.5 text-xs font-medium text-[#20293D] shadow-sm backdrop-blur-md">
@@ -177,10 +172,10 @@ export default function RecipeCard({ recipe, onSelect }) {
           )}
         </div>
 
-        {/* Card Text Body */}
+        {/* Card Body */}
         <div className="px-2.5 pt-4">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="text-[19px] font-semibold leading-snug text-[#20293D] transition-colors group-hover:text-[#315EFE]">
+            <h3 className="text-[18px] font-semibold leading-snug text-[#20293D] transition-colors group-hover:text-[#315EFE]">
               {recipe.title}
             </h3>
             <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F4F5F7] text-[#757F9C] transition-all group-hover:bg-[#315EFE] group-hover:text-white">
@@ -190,53 +185,43 @@ export default function RecipeCard({ recipe, onSelect }) {
 
           <p className="mt-1 text-xs text-[#757F9C]">{recipe.author}</p>
 
-          {/* Core Tri-State Tags (Visual Highlight in OpenBMB Ice-White Style) */}
-          <div className="mt-4 space-y-2 rounded-2xl border border-[#EDF1F8] bg-[#F8FAFD] p-3">
-            {/* 1. Silent State */}
-            <div className="flex items-start gap-2.5">
-              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#EAEFF7] text-[#56637E]">
-                <VolumeX className="h-3 w-3" />
-              </span>
-              <div className="text-xs leading-relaxed">
-                <span className="mr-1.5 font-semibold text-[#3B4760]">
-                  静默态
+          {isCompact ? (
+            <p className="mt-3 line-clamp-2 text-xs leading-6 text-[#464C5E]">
+              {summaryText}
+            </p>
+          ) : (
+            <div className="mt-3.5 space-y-1.5 rounded-2xl border border-[#EDF1F8] bg-[#F8FAFD] p-3">
+              <div className="flex items-center gap-2 text-xs">
+                <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#EAEFF7] text-[#56637E]">
+                  <VolumeX className="h-3 w-3" />
                 </span>
-                <span className="text-[#69758F]">
+                <span className="shrink-0 font-semibold text-[#3B4760]">静默</span>
+                <span className="truncate text-[#69758F]">
                   {recipe.states?.silent || '心流专注期保持静默'}
                 </span>
               </div>
-            </div>
 
-            {/* 2. Trigger State */}
-            <div className="flex items-start gap-2.5">
-              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#E3ECFF] text-[#315EFE]">
-                <Sparkles className="h-3 w-3" />
-              </span>
-              <div className="text-xs leading-relaxed">
-                <span className="mr-1.5 font-semibold text-[#2F57C9]">
-                  触发态
+              <div className="flex items-center gap-2 text-xs">
+                <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#E3ECFF] text-[#315EFE]">
+                  <Sparkles className="h-3 w-3" />
                 </span>
-                <span className="text-[#20293D]">
+                <span className="shrink-0 font-semibold text-[#2F57C9]">触发</span>
+                <span className="truncate text-[#20293D]">
                   {recipe.states?.trigger || '捕获关键信号时轻量响应'}
                 </span>
               </div>
-            </div>
 
-            {/* 3. Background Worker */}
-            <div className="flex items-start gap-2.5">
-              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#E4F7FB] text-[#0891B2]">
-                <Layers className="h-3 w-3" />
-              </span>
-              <div className="text-xs leading-relaxed">
-                <span className="mr-1.5 font-semibold text-[#0E7490]">
-                  后台态
+              <div className="flex items-center gap-2 text-xs">
+                <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#E4F7FB] text-[#0891B2]">
+                  <Layers className="h-3 w-3" />
                 </span>
-                <span className="text-[#5C6984]">
+                <span className="shrink-0 font-semibold text-[#0E7490]">后台</span>
+                <span className="truncate text-[#5C6984]">
                   {recipe.states?.background || 'CPMo-Desktop 后台静默处理'}
                 </span>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
@@ -247,9 +232,9 @@ export default function RecipeCard({ recipe, onSelect }) {
           {recipe.latency || '端侧低延迟'}
         </span>
         <span className="font-medium text-[#2F57C9] transition-transform group-hover:translate-x-0.5">
-          配置与演示 →
+          查看详情与配置 →
         </span>
       </div>
-    </article>
+    </Link>
   );
 }

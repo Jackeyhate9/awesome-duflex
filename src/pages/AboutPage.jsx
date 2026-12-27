@@ -1,28 +1,43 @@
 import React from 'react';
-import { Code2, Database, EyeOff, GitFork, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  Code2,
+  Database,
+  EyeOff,
+  GitFork,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
+import Breadcrumb from '../components/Breadcrumb.jsx';
 
-export default function ArchitectureSection() {
+/**
+ * Level-2 Page: About DuFlex Paradigm, Static JSON Architecture & Security Guardrails (`/about`)
+ */
+export default function AboutPage({ onOpenSubmit }) {
   return (
-    <section id="architecture" className="scroll-mt-24 py-12 pb-20 sm:py-20 sm:pb-28">
+    <div className="pt-8 pb-20 sm:pt-12 sm:pb-28">
       <div className="mx-auto max-w-[1250px] px-4 sm:px-8">
-        <div className="mb-10">
-          <h2 className="bmb-section-title text-3xl font-semibold tracking-tight sm:text-[40px] sm:leading-[54px]">
-            关于架构与开源复用
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-[#757F9C] sm:text-[15px]">
-            围绕端侧全双工范式与零后端静态架构构建，让全国各地的 OpenBMB 社区大使都能零门槛 Fork 办局。
+        <Breadcrumb items={[{ label: '关于架构与开源复用' }]} />
+
+        <div className="mb-8">
+          <h1 className="bmb-section-title text-2xl font-semibold tracking-tight sm:text-4xl">
+            DuFlex 范式与零后端社区架构
+          </h1>
+          <p className="mt-2.5 max-w-2xl text-sm leading-7 text-[#757F9C] sm:text-[15px]">
+            为什么全双工端侧大模型需要一套“何时闭嘴、何时搭手”的场景档案馆？以及各地 OpenBMB 社区大使如何在 30 秒内零成本复用此模板。
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Featured Ice-Blue Card (matches openbmb.cn featured dashboard card aesthetic) */}
+          {/* Left Featured Ice-Blue Card */}
           <div className="bmb-featured-stat rounded-[30px] border border-white/90 p-6 shadow-bmb-card sm:p-10 lg:col-span-7">
             <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-display text-xs font-semibold text-[#2F57C9] shadow-sm">
               DuFlex = Duplex + Reflex
             </span>
-            <h3 className="mt-4 text-xl font-semibold text-[#0C0D15] sm:text-2xl">
+            <h2 className="mt-4 text-xl font-semibold text-[#0C0D15] sm:text-2xl">
               真正的端侧全双工智能，90% 的时间应该懂得“闭嘴”
-            </h3>
+            </h2>
             <p className="mt-3 text-sm leading-7 text-[#464C5E]">
               传统云端语音助手依赖“唤醒词 → 等你说完 → 转圈播报”的回合制；而{' '}
               <span className="font-semibold text-[#20293D]">MiniCPM-o 5.5</span>{' '}
@@ -62,32 +77,32 @@ export default function ArchitectureSection() {
             </div>
           </div>
 
-          {/* Right White Architecture Card */}
+          {/* Right Zero-Backend JSON Architecture Card */}
           <div className="flex flex-col justify-between rounded-[30px] border border-white bg-white p-6 shadow-bmb-card sm:p-10 lg:col-span-5">
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F5FB] px-3 py-1 font-display text-xs font-semibold text-[#3B4E8F]">
                 <Database className="h-3.5 w-3.5 text-[#315EFE]" />
                 <span>Zero-Backend Static JSON</span>
               </div>
-              <h3 className="mt-4 text-xl font-semibold text-[#0C0D15]">
-                30 秒改 JSON，非技术大使零成本复用
-              </h3>
+              <h2 className="mt-4 text-xl font-semibold text-[#0C0D15]">
+                三级信息架构，仅需维护 2 个 JSON
+              </h2>
               <p className="mt-2.5 text-sm leading-7 text-[#757F9C]">
-                无需任何服务器或数据库，所有场景卡片、媒体占位与线下归档均由静态文件自动驱动：
+                一级的精选门户、二级的赛道专题与三级的配方/活动详情页，全部由以下纯静态文件自动生成路由：
               </p>
 
               <div className="mt-5 space-y-2.5 font-mono text-xs">
                 <div className="flex items-center justify-between rounded-xl border border-[#EAEEF7] bg-[#F8FAFD] px-4 py-2.5">
                   <span className="font-semibold text-[#2F57C9]">src/data/recipes.json</span>
-                  <span className="font-sans text-[#757F9C]">场景配方源</span>
+                  <span className="font-sans text-[#757F9C]">自动生成二/三级配方页</span>
                 </div>
                 <div className="flex items-center justify-between rounded-xl border border-[#EAEEF7] bg-[#F8FAFD] px-4 py-2.5">
                   <span className="font-semibold text-[#20293D]">src/data/events.json</span>
-                  <span className="font-sans text-[#757F9C]">线下活动档案</span>
+                  <span className="font-sans text-[#757F9C]">自动生成二/三级活动页</span>
                 </div>
                 <div className="flex items-center justify-between rounded-xl border border-[#EAEEF7] bg-[#F8FAFD] px-4 py-2.5">
                   <span className="font-semibold text-[#0E7490]">public/images &amp; videos</span>
-                  <span className="font-sans text-[#757F9C]">自动防裂图兜底</span>
+                  <span className="font-sans text-[#757F9C]">留空自动粉彩插画兜底</span>
                 </div>
               </div>
             </div>
@@ -95,7 +110,7 @@ export default function ArchitectureSection() {
             <div className="mt-6 flex items-center justify-between border-t border-[#EFF2F8] pt-4 text-xs text-[#757F9C]">
               <span className="inline-flex items-center gap-1.5">
                 <GitFork className="h-3.5 w-3.5 text-[#315EFE]" />
-                一键部署 Vercel / GitHub Pages
+                免费部署 GitHub Pages / Vercel
               </span>
               <span className="font-display font-medium text-[#2F57C9]">
                 HOW_TO_EDIT.md
@@ -103,7 +118,46 @@ export default function ArchitectureSection() {
             </div>
           </div>
         </div>
+
+        {/* Community Submission Security Guardrails Card */}
+        <div className="mt-6 rounded-[30px] border border-white bg-white p-6 shadow-bmb-card sm:p-10">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF8F2] px-3 py-1 text-xs font-semibold text-[#0E8A5B]">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>4 道社区投稿防篡改安全门禁</span>
+              </div>
+              <h2 className="mt-3 text-xl font-semibold text-[#0C0D15]">
+                开放共创且安全可控的 PR 审核流
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-[#464C5E]">
+                仓库内置 GitHub Actions 自动化门禁（<code className="font-mono text-[#20293D]">validate-submission</code>）：外部投稿仅允许修改{' '}
+                <code className="font-mono text-[#2F57C9]">src/data/*.json</code> 与{' '}
+                <code className="font-mono text-[#2F57C9]">public/images|videos</code>，自动校验 JSON 语法、拦截危险外链协议、限制超大媒体体积并锁定{' '}
+                <code className="font-mono text-[#20293D]">main</code> 主分支须经仓库维护者审核通过后方可上线。
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onOpenSubmit}
+                className="bmb-btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white transition-transform hover:scale-[1.02]"
+              >
+                <span>提交我的配方</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              <Link
+                to="/recipes"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D8E2F3] bg-[#F8FAFD] px-6 py-3 text-sm font-medium text-[#20293D] hover:border-[#3A5CE4] hover:text-[#2F57C9]"
+              >
+                <span>浏览场景配方库</span>
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

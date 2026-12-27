@@ -3,12 +3,16 @@
     "id": "video-music-silent-buddy",
     "title": "剪辑与音乐创作静音搭子",
     "category": "内容创作",
+    "featured": true,
+    "eventId": "beijing-vol-01",
+    "tagline": "平时绝对闭嘴不抢耳道；反复回放同一段叹气或音画断层时轻声给建议，后台自动拉取备用素材。",
     "author": "@陈远 · 北京局 Vol.01",
     "model": "MiniCPM-o 5.5",
     "coverImage": "",
     "videoUrl": "",
     "runtime": "CPMo-Desktop · 8GB VRAM",
     "latency": "68ms 端侧采样",
+    "sensors": ["屏幕时间轴 ROI (2fps)", "系统内录回环", "麦克风叹息 VAD"],
     "tokenSaving": "对比纯云端方案：预计节省 94% Token 消耗（音视频流 100% 本地丢弃，零上传）",
     "demoMeta": {
       "duration": "00:15",
@@ -28,12 +32,16 @@
     "id": "moba-anti-disturb-coach",
     "title": "MOBA 电竞防打扰教练",
     "category": "游戏娱乐",
+    "featured": true,
+    "eventId": "online-hackathon-vol-00",
+    "tagline": "团战高操期物理静音；仅在阵亡黑屏或回城空窗 3 秒复盘技能失误，后台自动给高光打时间戳。",
     "author": "@林野 · 线上黑客松优胜",
     "model": "MiniCPM-o 5.5",
     "coverImage": "",
     "videoUrl": "",
     "runtime": "CPMo-Desktop · 6GB VRAM",
     "latency": "42ms 帧级感知",
+    "sensors": ["DirectX 窗口采样 (10fps)", "键鼠 APM 遥测", "游戏混音峰值检测"],
     "tokenSaving": "对比纯云端方案：预计节省 96% Token 消耗（60fps 团战画面无需推流上云）",
     "demoMeta": {
       "duration": "00:15",
@@ -50,15 +58,48 @@
     "configCode": "recipe_id: duflex.gaming.moba_tactical_coach\nmodel: openbmb/MiniCPM-o-5.5-int4\nparadigm: DuFlex-FullDuplex-v1\n\nsensors:\n  screen_capture:\n    fps: 10\n    directx_hook: borderless_window\n  input_telemetry:\n    track_apm: true\n\nduflex_policy:\n  silent_gate:\n    - combat_intensity_score > 0.25\n    - apm_rolling_5s > 140\n    - teamfight_audio_peak == true\n\n  intervention_trigger:\n    any_of:\n      - screen_state == 'respawn_grayscale' and respawn_timer_sec >= 8\n      - player_action == 'recalling_to_fountain'\n    voice_style:\n      tone: crisp_coach\n      max_words: 22\n      example: '刚才闪现早交了半秒，对面控制还没交，复活先把真眼补在河道草。'\n\nbackground_worker:\n  runner: CPMo-Desktop\n  actions:\n    - clip_replay_buffer: pre_12s_post_4s\n    - write_markdown_timeline: '~/Videos/CPMo-Highlights/match_notes.md'"
   },
   {
+    "id": "offline-meeting-wingman",
+    "title": "线下会议实时“接话”助理",
+    "category": "效率办公",
+    "featured": true,
+    "eventId": "beijing-vol-01",
+    "tagline": "他人发言零声响静默旁听；听到点你名字或专业缩写盲区时角落无声浮现 3 要点，后台生成待办。",
+    "author": "@顾言 · 北京局 Vol.01",
+    "model": "MiniCPM-o 5.5",
+    "coverImage": "",
+    "videoUrl": "",
+    "runtime": "CPMo-Desktop · 轻薄本 NPU+GPU",
+    "latency": "55ms 声纹点名响应",
+    "sensors": ["麦克风阵列声纹分离", "本地周报/PRD 向量库", "静默角落 HUD"],
+    "tokenSaving": "对比纯云端方案：预计节省 89% Token 消耗（保密会议纪要全程飞行模式可用）",
+    "demoMeta": {
+      "duration": "00:15",
+      "sceneTitle": "架构评审会突然被总监点名 · 涉及跨组陌生缩写词",
+      "signalTrace": "Diarization: 检出关键词“顾言你怎么看” | Jargon: 命中盲区词条 -> 角落浮现 3 要点"
+    },
+    "states": {
+      "silent": "他人常规发言与拉锯讨论时零声响静默旁听，屏幕保持干净，不抢占会议视线",
+      "trigger": "声学捕捉到点你名字、视线停顿，或出现跨部门专业缩写盲区时，屏幕角落无声浮现 3 个接话要点",
+      "background": "CPMo-Desktop 实时区分发言人声纹，后台对齐本地项目周报并自动拆解会后 Owner 待办清单"
+    },
+    "ruleSummary": "线下开会偶尔走神不可怕，可怕的是突然被 Cue 时大脑空白。DuFlex 在此场景切换为“耳听眼显”的静默模态——不外放一丁点声音，只在你被点名或遇到陌生黑话的 0.5 秒内，结合本机文档在屏幕边缘递上三行救场提纲。",
+    "configFormat": "json",
+    "configCode": "{\n  \"recipeId\": \"duflex.work.meeting_wingman\",\n  \"model\": \"openbmb/MiniCPM-o-5.5-int4\",\n  \"paradigm\": \"DuFlex-SilentHUD-v1\",\n  \"audioOutput\": \"disabled_strictly\",\n  \"sensors\": {\n    \"micArray\": \"speaker_diarization_stream\",\n    \"localKnowledgeBase\": [\"~/Work/PRD\", \"~/Work/WeeklyReports\"]\n  },\n  \"duflexPolicy\": {\n    \"silentGate\": {\n      \"otherSpeakerActive\": true,\n      \"hudDefaultState\": \"hidden\"\n    },\n    \"interventionTrigger\": {\n      \"mentionKeywords\": [\"顾言\", \"客户端这边\", \"端侧延迟怎么算\"],\n      \"unknownAcronymDetected\": true,\n      \"hudAction\": {\n        \"position\": \"bottom-right-subtle\",\n        \"bulletLimit\": 3,\n        \"maxCharsPerBullet\": 26,\n        \"autoDismissSec\": 18\n      }\n    }\n  },\n  \"backgroundWorker\": {\n    \"runner\": \"CPMo-Desktop\",\n    \"exportActionItems\": \"~/Work/Meetings/action_items_today.md\"\n  }\n}"
+  },
+  {
     "id": "elder-low-intrusion-companion",
     "title": "独居长辈低打扰陪伴",
     "category": "生活陪伴",
+    "featured": false,
+    "eventId": "beijing-vol-01",
+    "tagline": "不主动打断看电视与午休；听到叹气或长时间沉默后免唤醒词自然开启怀旧话题，后台记录情绪摘要。",
     "author": "@苏禾 · 北京局 Vol.01",
     "model": "MiniCPM-o 5.5",
     "coverImage": "",
     "videoUrl": "",
     "runtime": "Mini-PC 端侧盒子 · 纯离线",
     "latency": "110ms 声学唤醒",
+    "sensors": ["远场环境声分类器", "免唤醒词自语检测", "局域网加密摘要"],
     "tokenSaving": "对比纯云端方案：预计节省 91% Token 消耗（客厅全天候环境音 0 字节外传）",
     "demoMeta": {
       "duration": "00:15",
@@ -78,12 +119,16 @@
     "id": "late-night-coding-guardian",
     "title": "深夜写代码防猝死监督",
     "category": "效率办公",
+    "featured": false,
+    "eventId": "online-hackathon-vol-00",
+    "tagline": "专注盲打敲键盘时彻底静默；连续 2 小时未起身或频繁报错抓狂时温和提醒喝水，后台整理报错日志。",
     "author": "@周舟 · 社区核心贡献者",
     "model": "MiniCPM-o 5.5",
     "coverImage": "",
     "videoUrl": "",
     "runtime": "CPMo-Desktop · Mac M3 Max",
     "latency": "85ms 终端联觉",
+    "sensors": ["低帧率坐姿驻留检测", "键盘敲击节奏分析", "Zsh 退出码钩子"],
     "tokenSaving": "对比纯云端方案：预计节省 92% Token 消耗（私有业务源码与报错栈永不出本机）",
     "demoMeta": {
       "duration": "00:15",
@@ -98,30 +143,5 @@
     "ruleSummary": "把定时闹钟式的“粗暴番茄钟”升级为真正看懂你工作状态的端侧搭档。你顺风顺水写代码时绝不打断心流；当你凌晨两点钻进牛角尖反复编译失败时，及时喊你起来喝口温水，顺手把报错日志梳理干净等你回来。",
     "configFormat": "yaml",
     "configCode": "recipe_id: duflex.work.late_night_code_guardian\nmodel: openbmb/MiniCPM-o-5.5-mlx\nparadigm: DuFlex-FullDuplex-v1\n\nsensors:\n  webcam_presence:\n    fps: 0.5\n    detect: ['seated_duration', 'rubbing_temples']\n  keyboard_cadence: flow_vs_rage_backspace\n  terminal_pipe: zsh_exit_code_hook\n\nduflex_policy:\n  silent_gate:\n    - typing_flow_state == 'deep_focus'\n    - last_build_status == 0\n\n  intervention_trigger:\n    any_of:\n      - seated_continuous_min >= 120 and typing_pause_sec >= 6\n      - consecutive_build_failures >= 5 and (keyboard_cadence == 'rage' or mic.event == 'groan')\n    voice_style:\n      tone: gentle_peer\n      prompt: '先别死磕这行指针了，起来接杯温水歇三分钟，我帮你把刚才那 5 次报错和 git diff 对齐一下。'\n\nbackground_worker:\n  runner: CPMo-Desktop\n  actions:\n    - correlate_stderr_with_git_diff: last_30_min\n    - draft_root_cause_card: '~/Desktop/.cpmo/crash_triage.md'"
-  },
-  {
-    "id": "offline-meeting-wingman",
-    "title": "线下会议实时“接话”助理",
-    "category": "效率办公",
-    "author": "@顾言 · 北京局 Vol.01",
-    "model": "MiniCPM-o 5.5",
-    "coverImage": "",
-    "videoUrl": "",
-    "runtime": "CPMo-Desktop · 轻薄本 NPU+GPU",
-    "latency": "55ms 声纹点名响应",
-    "tokenSaving": "对比纯云端方案：预计节省 89% Token 消耗（保密会议纪要全程飞行模式可用）",
-    "demoMeta": {
-      "duration": "00:15",
-      "sceneTitle": "架构评审会突然被总监点名 · 涉及跨组陌生缩写词",
-      "signalTrace": "Diarization: 检出关键词“顾言你怎么看” | Jargon: 命中盲区词条 -> 角落浮现 3 要点"
-    },
-    "states": {
-      "silent": "他人常规发言与拉锯讨论时零声响静默旁听，屏幕保持干净，不抢占会议视线",
-      "trigger": "声学捕捉到点你名字、视线停顿，或出现跨部门专业缩写盲区时，屏幕角落无声浮现 3 个接话要点",
-      "background": "CPMo-Desktop 实时区分发言人声纹，后台对齐本地项目周报并自动拆解会后 Owner 待办清单"
-    },
-    "ruleSummary": "线下开会偶尔走神不可怕，可怕的是突然被 Cue 时大脑空白。DuFlex 在此场景切换为“耳听眼显”的静默模态——不外放一丁点声音，只在你被点名或遇到陌生黑话的 0.5 秒内，结合本机文档在屏幕边缘递上三行救场提纲。",
-    "configFormat": "json",
-    "configCode": "{\n  \"recipeId\": \"duflex.work.meeting_wingman\",\n  \"model\": \"openbmb/MiniCPM-o-5.5-int4\",\n  \"paradigm\": \"DuFlex-SilentHUD-v1\",\n  \"audioOutput\": \"disabled_strictly\",\n  \"sensors\": {\n    \"micArray\": \"speaker_diarization_stream\",\n    \"localKnowledgeBase\": [\"~/Work/PRD\", \"~/Work/WeeklyReports\"]\n  },\n  \"duflexPolicy\": {\n    \"silentGate\": {\n      \"otherSpeakerActive\": true,\n      \"hudDefaultState\": \"hidden\"\n    },\n    \"interventionTrigger\": {\n      \"mentionKeywords\": [\"顾言\", \"客户端这边\", \"端侧延迟怎么算\"],\n      \"unknownAcronymDetected\": true,\n      \"hudAction\": {\n        \"position\": \"bottom-right-subtle\",\n        \"bulletLimit\": 3,\n        \"maxCharsPerBullet\": 26,\n        \"autoDismissSec\": 18\n      }\n    }\n  },\n  \"backgroundWorker\": {\n    \"runner\": \"CPMo-Desktop\",\n    \"exportActionItems\": \"~/Work/Meetings/action_items_today.md\"\n  }\n}"
   }
 ]

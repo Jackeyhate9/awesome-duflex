@@ -3,6 +3,7 @@
     "id": "beijing-vol-01",
     "issue": "Vol.01",
     "city": "北京 · 中关村",
+    "venue": "北京市海淀区中关村创业大街 · 开源共创空间",
     "date": "2026.05.16（周六）19:00 - 22:30",
     "title": "北京 Vol.01：DuFlex 场景共创夜",
     "status": "招募中",
@@ -10,6 +11,13 @@
     "coverImage": "",
     "videoUrl": "",
     "highlight": "拒绝 PPT 空谈！带上笔记本现场刷入 MiniCPM-o 5.5 端侧镜像，3 小时打磨出你的第一个“有眼力见”全双工配方，当晚直接 PR 合入展厅。",
+    "description": "这是 OpenBMB 社区首场围绕「端侧全双工静默与干预边界」展开的线下实机夜场 Build。我们将现场提供局域网高速模型镜像分发与 CPMo-Desktop 传感器钩子模板，把剪辑师、独立游戏开发者、硬件极客与产品经理分桌组队，现场验证并提交 PR。",
+    "agenda": [
+      { "time": "19:00 - 19:25", "item": "破冰 & MiniCPM-o 5.5 局域网闪刷装机" },
+      { "time": "19:25 - 19:50", "item": "Lightning Talk：如何定义有分寸感的 Silent Gate" },
+      { "time": "19:50 - 21:45", "item": "4 大场景赛道分组 Hack & 实机麦克风/屏幕联调" },
+      { "time": "21:45 - 22:30", "item": "15 秒真机 Demo 路演 & 现场发起 GitHub PR 点亮署名" }
+    ],
     "tags": ["线下夜场 Build", "限额 35 人", "现场算力补贴", "大使面对面"],
     "ctaText": "锁定线下席位",
     "ctaLink": "#"
@@ -18,15 +26,22 @@
     "id": "online-hackathon-vol-00",
     "issue": "Genesis · 00",
     "city": "线上 · Discord & 飞书",
+    "venue": "OpenBMB 飞书共创群 & GitHub Discussions",
     "date": "2026.04.18 - 04.20（48h）",
     "title": "往期线上黑客松：寻找端侧全双工的“静默边界”",
     "status": "已沉淀 6 个配方",
     "statusType": "archived",
     "coverImage": "",
     "videoUrl": "",
-    "highlight": "来自 9 座城市的 74 位独立开发者围绕“AI 何时该闭嘴”展开 48 小时极限实验，跑通 CPMo-Desktop 本地钩子协议，首批高赞配方已收录至上方展厅。",
+    "highlight": "来自 9 座城市的 74 位独立开发者围绕“AI 何时该闭嘴”展开 48 小时极限实验，跑通 CPMo-Desktop 本地钩子协议，首批高赞配方已收录至展厅。",
+    "description": "在 MiniCPM-o 5.5 社区内测阶段，74 位来自不同行业的共创者完成了第一轮“反聒噪 AI”实验——验证了在不上传一帧画面到云端的前提下，仅凭笔记本端侧算力即可实现毫秒级状态守候与高确定性触发。",
+    "agenda": [
+      { "time": "Day 1 · 20:00", "item": "赛题发布：定义全双工三态（静默 / 触发 / 后台）协议" },
+      { "time": "Day 2 · 全天", "item": "导师 1v1 端侧量化显存调优与音频回环排障" },
+      { "time": "Day 3 · 16:00", "item": "提交 15s 实机录屏 + YAML 配方并归档合入主仓库" }
+    ],
     "tags": ["74 位共创者", "已沉淀 6 个配方", "100% 开源复现"],
-    "ctaText": "回看沉淀配方",
-    "ctaLink": "#recipes"
+    "ctaText": "浏览沉淀配方",
+    "ctaLink": "#/recipes"
   }
 ]
